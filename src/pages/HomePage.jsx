@@ -6,7 +6,7 @@ import Posts from "../components/Posts";
 export default function HomePage() {
   return (
     <Container maxWidth="lg" sx={{ marginTop: 4 }}>
-      <Grid container spacing={2} sx={{ padding: 4 }}>
+      <Grid container spacing={4} sx={{ padding: 4 }}>
         <Grid size={{ xs: 12, md: 3 }}>
           <Typography
             component="h3"

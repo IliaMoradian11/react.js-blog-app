@@ -33,7 +33,7 @@ export default function Authors() {
                 textDecoration: "none",
               }}
             >
-              <Avatar src={avatar.url} />
+              <Avatar src={avatar.url} sx={{ marginLeft: 2 }} />
               <Typography component="p" variant="p" color="textSecondary">
                 {name}
               </Typography>

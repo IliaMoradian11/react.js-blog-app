@@ -30,7 +30,7 @@ export default function Posts() {
   return (
     <Grid container spacing={2}>
       {data?.posts.map(({ id, title, coverPhoto, author, slug }) => (
-        <Grid key={id} xs={12} sm={6} md={4}>
+        <Grid key={id} size={{ xs: 12, sm: 6, md: 4 }} sx={{ height: "100%" }}>
           <Card
             sx={{ boxShadow: "rgba(0,0,0,0.1) 0 4px 12px", borderRadius: 4 }}
           >
@@ -51,8 +51,8 @@ export default function Posts() {
             <CardContent>
               <Typography
                 gutterBottom
-                variant="h3"
-                component="h6"
+                variant="h6"
+                component="h3"
                 color="textPrimary"
               >
                 {title}
