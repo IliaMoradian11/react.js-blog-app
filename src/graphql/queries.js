@@ -33,4 +33,35 @@ const GET_POSTS = gql`
   }
 `;
 
-export { GET_AUTHORS, GET_POSTS };
+const GET_AUTHOR_BY_SLUG = gql`
+  query getAuthor($slug: String!) {
+    author(where: { slug: $slug }) {
+      name
+      slug
+      avatar {
+        url
+      }
+      description {
+        html
+      }
+      field
+      post {
+        id
+        title
+        slug
+        coverPhoto {
+          url
+        }
+        author {
+          name
+          slug
+          avatar {
+            url
+          }
+        }
+      }
+    }
+  }
+`;
+
+export { GET_AUTHORS, GET_POSTS, GET_AUTHOR_BY_SLUG };

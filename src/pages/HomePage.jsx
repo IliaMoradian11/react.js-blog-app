@@ -1,9 +1,22 @@
+import { useQuery } from "@apollo/client/react";
 import { Container, Grid, Typography } from "@mui/material";
 
+import { GET_POSTS } from "../graphql/queries";
 import Authors from "../components/Authors";
 import Posts from "../components/Posts";
 
 export default function HomePage() {
+  const { data, loading, error } = useQuery(GET_POSTS);
+
+  if (loading) {
+    return <p>Loading</p>;
+  }
+
+  if (error) {
+    alert(error);
+    return;
+  }
+
   return (
     <Container maxWidth="lg" sx={{ marginTop: 4 }}>
       <Grid container spacing={4} sx={{ padding: 4 }}>
@@ -25,7 +38,7 @@ export default function HomePage() {
           >
             مقالات
           </Typography>
-          <Posts />
+          <Posts posts={data.posts} />
         </Grid>
       </Grid>
     </Container>
