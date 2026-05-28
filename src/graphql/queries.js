@@ -22,6 +22,13 @@ const GET_POSTS = gql`
       coverPhoto {
         url
       }
+      author {
+        name
+        slug
+        avatar {
+          url
+        }
+      }
     }
   }
 `;

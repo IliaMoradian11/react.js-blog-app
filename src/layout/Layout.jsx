@@ -20,7 +20,19 @@ export default function Layout({ children }) {
       </AppBar>
       {children}
       <footer>
-        <Typography component="p">پروژه وبلاگ بوتو استارت</Typography>
+        <Typography
+          component="p"
+          variant="p"
+          color="primary"
+          sx={{
+            backgroundColor: "#f7f7f7",
+            padding: "10px",
+            textAlign: "center",
+            marginTop: 10,
+          }}
+        >
+          پروژه وبلاگ با GraphQL
+        </Typography>
       </footer>
     </>
   );

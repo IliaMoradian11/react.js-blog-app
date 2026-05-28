@@ -3,18 +3,20 @@ import {
   Card,
   CardActions,
   CardContent,
-  CardMedia,
   Button,
   Typography,
   Grid,
+  CardHeader,
+  Avatar,
+  CardMedia,
+  Divider,
 } from "@mui/material";
 
 import { GET_POSTS } from "../graphql/queries";
+import { Link } from "react-router-dom";
 
 export default function Posts() {
   const { data, loading, error } = useQuery(GET_POSTS);
-
-  console.log(data);
 
   if (loading) {
     return <p>Loading</p>;
@@ -26,25 +28,49 @@ export default function Posts() {
   }
 
   return (
-    <Grid con>
-      {data?.posts.map(({ id, title, coverPhoto }) => (
-        <Card sx={{ maxWidth: 345 }} key={id}>
-          <CardMedia
-            sx={{ height: 140 }}
-            image={coverPhoto.url}
-            title={title}
-          />
-          <CardContent>
-            <Typography gutterBottom variant="h5" component="p">
-              {title}
-            </Typography>
-          </CardContent>
-          <CardActions>
-            <Button variant="outlined" fullWidth>
-              Share
-            </Button>
-          </CardActions>
-        </Card>
+    <Grid container spacing={2}>
+      {data?.posts.map(({ id, title, coverPhoto, author, slug }) => (
+        <Grid key={id} xs={12} sm={6} md={4}>
+          <Card
+            sx={{ boxShadow: "rgba(0,0,0,0.1) 0 4px 12px", borderRadius: 4 }}
+          >
+            <CardHeader
+              avatar={<Avatar src={author.avatar.url} sx={{ marginLeft: 2 }} />}
+              title={
+                <Typography component="p" variant="p" color="textSecondary">
+                  {author.name}
+                </Typography>
+              }
+            />
+            <CardMedia
+              component="img"
+              height={194}
+              image={coverPhoto.url}
+              alt={slug}
+            />
+            <CardContent>
+              <Typography
+                gutterBottom
+                variant="h3"
+                component="h6"
+                color="textPrimary"
+              >
+                {title}
+              </Typography>
+            </CardContent>
+            <Divider variant="middle" sx={{ margin: "10px" }} />
+            <CardActions>
+              <Link
+                to={`/blogs/${slug}`}
+                style={{ textDecoration: "none", width: "100%" }}
+              >
+                <Button variant="outlined" size="small" fullWidth>
+                  مطالعه مقاله
+                </Button>
+              </Link>
+            </CardActions>
+          </Card>
+        </Grid>
       ))}
     </Grid>
   );
