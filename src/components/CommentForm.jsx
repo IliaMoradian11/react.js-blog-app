@@ -19,9 +19,7 @@ export default function CommentForm({ slug }) {
     variables: { name, email, text, slug },
   });
 
-  console.log(slug);
-
-  console.log(data);
+  if (data) toast.success("کامنت ارسال شد و منتظر تایید می باشد");
 
   if (error) toast.error("مشکلی در ارسال پیش آمد");
 
@@ -43,6 +41,9 @@ export default function CommentForm({ slug }) {
   function sendHandler() {
     if (name || email || text) {
       sendComment();
+      setName("");
+      setEmail("");
+      setText("");
     } else {
       toast.warn("لطفا درون فرم ها مقادیر معتبر وارد کنید");
     }

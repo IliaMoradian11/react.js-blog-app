@@ -19,6 +19,7 @@ import { GET_BLOG_BY_SLUG } from "../graphql/queries";
 import Posts from "../components/Posts";
 import Loading from "../components/Loading";
 import CommentForm from "../components/CommentForm";
+import Comments from "../components/Comments";
 
 export default function BlogDetailsPage() {
   const navigate = useNavigate();
@@ -133,6 +134,9 @@ export default function BlogDetailsPage() {
       </Grid>
       <Grid size={12}>
         <CommentForm slug={slug} />
+      </Grid>
+      <Grid size={12}>
+        <Comments slug={slug} />
       </Grid>
     </Container>
   );

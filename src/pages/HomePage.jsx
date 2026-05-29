@@ -9,8 +9,16 @@ import Posts from "../components/Posts";
 import Loading from "../components/Loading";
 
 export default function HomePage() {
-  const { data: posts, postsLoading, postsError } = useQuery(GET_POSTS);
-  const { data: authors, authorsLoading, authorsError } = useQuery(GET_AUTHORS);
+  const {
+    data: posts,
+    loading: postsLoading,
+    error: postsError,
+  } = useQuery(GET_POSTS);
+  const {
+    data: authors,
+    loading: authorsLoading,
+    error: authorsError,
+  } = useQuery(GET_AUTHORS);
 
   if (postsLoading || authorsLoading) return <Loading />;
 

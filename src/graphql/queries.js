@@ -106,4 +106,20 @@ const GET_BLOG_BY_SLUG = gql`
   }
 `;
 
-export { GET_AUTHORS, GET_POSTS, GET_AUTHOR_BY_SLUG, GET_BLOG_BY_SLUG };
+const GET_COMMENTS = gql`
+  query getComments($slug: String!) {
+    comments(where: { post: { slug: $slug } }) {
+      id
+      name
+      text
+    }
+  }
+`;
+
+export {
+  GET_AUTHORS,
+  GET_POSTS,
+  GET_AUTHOR_BY_SLUG,
+  GET_BLOG_BY_SLUG,
+  GET_COMMENTS,
+};
