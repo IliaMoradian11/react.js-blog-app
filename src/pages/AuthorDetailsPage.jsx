@@ -1,11 +1,12 @@
 import { useQuery } from "@apollo/client/react";
 import { useParams } from "react-router-dom";
+import sanitizeHtml from "sanitize-html";
 import { Avatar, Container, Grid, Typography } from "@mui/material";
 
 import { GET_AUTHOR_BY_SLUG } from "../graphql/queries";
 import Posts from "../components/Posts";
 
-export default function AuthorPage() {
+export default function AuthorDetailsPage() {
   const { slug } = useParams();
   const { data, error, loading } = useQuery(GET_AUTHOR_BY_SLUG, {
     variables: { slug },
@@ -55,7 +56,9 @@ export default function AuthorPage() {
           </Typography>
         </Grid>
         <Grid size={12} sx={{ marginTop: 5 }}>
-          <div dangerouslySetInnerHTML={{ __html: description.html }}></div>
+          <div
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(description.html) }}
+          ></div>
         </Grid>
         <Grid size={12} sx={{ marginTop: 5, marginBottom: 3 }}>
           <Typography component="h3" variant="h5" sx={{ fontWeight: 700 }}>

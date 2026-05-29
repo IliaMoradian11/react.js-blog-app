@@ -64,4 +64,46 @@ const GET_AUTHOR_BY_SLUG = gql`
   }
 `;
 
-export { GET_AUTHORS, GET_POSTS, GET_AUTHOR_BY_SLUG };
+const GET_BLOG_BY_SLUG = gql`
+  query getBlog($slug: String!) {
+    post(where: { slug: $slug }) {
+      id
+      title
+      slug
+      coverPhoto {
+        url
+      }
+      description {
+        html
+      }
+      author {
+        name
+        slug
+        avatar {
+          url
+        }
+        field
+        description {
+          text
+        }
+        post {
+          id
+          title
+          slug
+          coverPhoto {
+            url
+          }
+          author {
+            name
+            slug
+            avatar {
+              url
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export { GET_AUTHORS, GET_POSTS, GET_AUTHOR_BY_SLUG, GET_BLOG_BY_SLUG };
