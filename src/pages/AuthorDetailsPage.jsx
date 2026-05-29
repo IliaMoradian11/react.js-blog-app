@@ -2,9 +2,11 @@ import { useQuery } from "@apollo/client/react";
 import { useParams } from "react-router-dom";
 import sanitizeHtml from "sanitize-html";
 import { Avatar, Container, Grid, Typography } from "@mui/material";
+import { toast } from "react-toastify";
 
 import { GET_AUTHOR_BY_SLUG } from "../graphql/queries";
 import Posts from "../components/Posts";
+import Loading from "../components/Loading";
 
 export default function AuthorDetailsPage() {
   const { slug } = useParams();
@@ -12,10 +14,10 @@ export default function AuthorDetailsPage() {
     variables: { slug },
   });
 
-  if (loading) return <div>Loading...</div>;
+  if (loading) return <Loading />;
 
   if (error) {
-    alert(error);
+    toast.error("مشکلی در گرفتن اطلاعات پیش آمد");
     return;
   }
 

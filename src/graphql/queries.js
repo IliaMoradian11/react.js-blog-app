@@ -73,7 +73,7 @@ const GET_BLOG_BY_SLUG = gql`
       coverPhoto {
         url
       }
-      description {
+      content {
         html
       }
       author {

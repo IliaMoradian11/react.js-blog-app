@@ -1,20 +1,21 @@
 import { useQuery } from "@apollo/client/react";
 import { Container, Grid, Typography } from "@mui/material";
+import { toast } from "react-toastify";
 
 import { GET_POSTS } from "../graphql/queries";
+import { GET_AUTHORS } from "../graphql/queries";
 import Authors from "../components/Authors";
 import Posts from "../components/Posts";
+import Loading from "../components/Loading";
 
 export default function HomePage() {
-  const { data, loading, error } = useQuery(GET_POSTS);
+  const { posts, postsLoading, postsError } = useQuery(GET_POSTS);
+  const { authors, authorsLoading, authorsError } = useQuery(GET_AUTHORS);
 
-  if (loading) {
-    return <p>Loading</p>;
-  }
+  if (postsLoading || authorsLoading) return <Loading />;
 
-  if (error) {
-    alert(error);
-    return;
+  if (postsError || authorsError) {
+    toast.error("مشکلی در گرفتن اطلاعات پیش آمد");
   }
 
   return (
@@ -28,7 +29,22 @@ export default function HomePage() {
           >
             نویسنده ها
           </Typography>
-          <Authors />
+          {authors ? (
+            <Authors authors={authors.authors} />
+          ) : (
+            <Typography
+              component="p"
+              variant="p"
+              sx={{
+                boxShadow: "rgba(0,0,0,0.1) 0 4px 12px",
+                borderRadius: 4,
+                padding: 2,
+                textAlign: "center",
+              }}
+            >
+              هیچ نویسنده ای یافت نشد
+            </Typography>
+          )}
         </Grid>
         <Grid size={{ xs: 12, md: 9 }}>
           <Typography
@@ -38,7 +54,17 @@ export default function HomePage() {
           >
             مقالات
           </Typography>
-          <Posts posts={data.posts} />
+          {posts ? (
+            <Posts posts={posts.posts} />
+          ) : (
+            <Typography
+              component="p"
+              variant="p"
+              sx={{ marginTop: 10, textAlign: "center", fontSize: "2rem" }}
+            >
+              هیچ مقاله ای یافت نشد
+            </Typography>
+          )}
         </Grid>
       </Grid>
     </Container>
