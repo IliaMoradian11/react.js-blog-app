@@ -26,7 +26,7 @@ export default function Authors({ authors }) {
               </Typography>
             </Link>
           </Grid>
-          {index !== authors.authors.length - 1 && (
+          {index !== authors.length - 1 && (
             <Grid size={12}>
               <Divider variant="middle" />
             </Grid>

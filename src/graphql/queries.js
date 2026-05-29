@@ -84,7 +84,7 @@ const GET_BLOG_BY_SLUG = gql`
         }
         field
         description {
-          text
+          html
         }
         post {
           id

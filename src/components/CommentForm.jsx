@@ -9,7 +9,6 @@ import {
 } from "@mui/material";
 
 import { SEND_COMMENT } from "../graphql/mutations";
-import * as regex from "../constants/regex";
 import { toast } from "react-toastify";
 
 export default function CommentForm({ slug }) {
@@ -19,6 +18,12 @@ export default function CommentForm({ slug }) {
   const [sendComment, { data, loading, error }] = useMutation(SEND_COMMENT, {
     variables: { name, email, text, slug },
   });
+
+  console.log(slug);
+
+  console.log(data);
+
+  if (error) toast.error("مشکلی در ارسال پیش آمد");
 
   function changeHandler(e) {
     const value = e.target.value;
@@ -36,12 +41,8 @@ export default function CommentForm({ slug }) {
   }
 
   function sendHandler() {
-    if (
-      regex.commentName.test(name) ||
-      regex.commentEmail.test(email) ||
-      regex.commentText.test(text)
-    ) {
-      console.log("true");
+    if (name || email || text) {
+      sendComment();
     } else {
       toast.warn("لطفا درون فرم ها مقادیر معتبر وارد کنید");
     }

@@ -114,14 +114,11 @@ export default function BlogDetailsPage() {
             />
             <Divider variant="middle" sx={{ marginBottom: "10px" }} />
             <CardContent>
-              <Typography
-                gutterBottom
-                variant="h6"
-                component="p"
-                color="textPrimary"
-              >
-                {author.description.text}
-              </Typography>
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeHtml(author.description.html),
+                }}
+              ></div>
             </CardContent>
           </Card>
         </Grid>
@@ -135,7 +132,7 @@ export default function BlogDetailsPage() {
         </Grid>
       </Grid>
       <Grid size={12}>
-        <CommentForm />
+        <CommentForm slug={slug} />
       </Grid>
     </Container>
   );
